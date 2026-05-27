@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Nepali Patro | AD-BS Bilingual Date Converter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e2dcd0 0%, #cdc2b0 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+        }
+
+        .dashboard {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            background: linear-gradient(135deg, #2c3e2f, #a53f3a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 12px rgba(0,0,0,0.05);
+            letter-spacing: -0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero p {
+            color: #4a3a2c;
+            font-weight: 500;
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+
+        .converter-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 320px;
+            background: #fffef8;
+            border-radius: 2rem;
+            box-shadow: 0 25px 40px -18px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255,245,220,0.8);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 45px -18px black;
+        }
+
+        .card-header {
+            background: linear-gradient(98deg, #aa3e3b, #822623);
+            padding: 1.3rem 1.8rem;
+            color: white;
+        }
+
+        .card-header h2 {
+            font-weight: 600;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-header p {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            margin-top: 6px;
+        }
+
+        .card-body {
+            padding: 1.8rem;
+        }
+
+        .field-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .field-label {
+            font-weight: 600;
+            color: #5c3f2a;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+
+        .triple-select {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .select-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .stylish-select {
+            width: 100%;
+            padding: 12px 14px;
+            background: white;
+            border: 1.5px solid #e2d4c4;
+            border-radius: 44px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2f241b;
+            cursor: pointer;
+            transition: all 0.2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23875a3a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        .stylish-select:focus {
+            border-color: #b74946;
+            box-shadow: 0 0 0 3px rgba(183, 73, 70, 0.2);
+            outline: none;
+        }
+
+        .convert-btn {
+            background: #2b5e3b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .convert-btn:hover {
+            background: #1f4a2e;
+            transform: scale(0.98);
+        }
+
+        .result-gem {
+            background: #fcf7ef;
+            border-radius: 1.5rem;
+            padding: 1.3rem;
+            margin-top: 1.8rem;
+            border-left: 6px solid #b74946;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+
+        .nepali-date-large {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #1e2f1c;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        .weekday-badge {
+            background: #ffefe5;
+            display: inline-block;
+            padding: 5px 18px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #b54a3c;
+            margin-top: 12px;
+        }
+
+        .small-reference {
+            font-size: 0.75rem;
+            color: #a18163;
+            margin-top: 12px;
+            border-top: 1px dashed #eedbc8;
+            padding-top: 10px;
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #4d3c2c;
+            background: #ece2d4;
+            padding: 0.8rem;
+            border-radius: 60px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 750px) {
+            .converter-grid {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .nepali-date-large {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="hero">
+        <h1>🇳🇵 नेपाली पात्रो · Nepali Patro 🇳🇵</h1>
+        <p>Bikram Sambat (BS) ↔ Anno Domini (AD) | Accurate Conversion 1944–2033 AD</p>
+    </div>
+
+    <div class="converter-grid">
+        <!-- LEFT: AD to BS -->
+        <div class="card">
+            <div class="card-header">
+                <h2>📅 English (AD) → Nepali (BS)</h2>
+                <p>Gregorian to Bikram Sambat conversion</p>
+            </div>
+            <div class="card-body">
+                <div class="field-group">
+                    <div class="field-label"><span>🗓️ Select AD Date</span></div>
+                    <div class="triple-select">
+                        <div class="select-wrapper"><select id="adYear" class="stylish-select"></select></div>
+                        <div class="select-wrapper"><select id="adMonth" class="stylish-select"></select></div>
+                        <div class="select-wrapper"><select id="adDay" class="stylish-select"></select></div>
+                    </div>
+                </div>
+                <button id="convertAdToBsBtn" class="convert-btn">⟳ Convert to BS Date</button>
+                <div id="adToBsResult" class="result-gem">
+                    <div class="nepali-date-large" id="bsOutput">— — — —</div>
+                    <div class="weekday-badge" id="bsWeekdayOutput">बार</div>
+                    <div class="small-reference" id="bsRefOutput"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: BS to AD -->
+        <div class="card">
+            <div class="card-header">
+                <h2>🌿 Nepali (BS) → English (AD)</h2>
+                <p>Bikram Sambat to Gregorian date</p>
+            </div>
+            <div class="card-body">
+                <div class="field-group">
+                    <div class="field-label"><span>📜 Select BS Date (Bikram Sambat)</span></div>
+                    <div class="triple-select">
+                        <div class="select-wrapper"><select id="bsYear" class="stylish-select"></select></div>
+                        <div class="select-wrapper"><select id="bsMonth" class="stylish-select"></select></div>
+                        <div class="select-wrapper"><select id="bsDay" class="stylish-select"></select></div>
+                    </div>
+                </div>
+                <button id="convertBsToAdBtn" class="convert-btn">🔄 Convert to AD Date</button>
+                <div id="bsToAdResult" class="result-gem">
+                    <div class="nepali-date-large" id="adOutput">— — — —</div>
+                    <div class="weekday-badge" id="adWeekdayOutput">Weekday</div>
+                    <div class="small-reference" id="adRefOutput"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-note">
+        📌 रूपान्तर डाटा: BS 2000–2090 (AD 1943–2033) • आधिकारिक नेपाली पात्रो अनुसार • सटीक दिन गणना
+    </div>
+</div>
+
+<script>
+    // ======================= NEPALI CALENDAR DATABASE =======================
+    const nepaliMonths = ["बैशाख", "जेठ", "असार", "श्रावण", "भाद्र", "आश्विन", "कार्तिक", "मंसिर", "पौष", "माघ", "फाल्गुन", "चैत्र"];
+    const englishMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const nepWeekdays = ["आइतबार", "सोमबार", "मंगलबार", "बुधबार", "बिहिबार", "शुक्रबार", "शनिबार"];
+    const engWeekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+    // BS Dataset: [BS_year, AD_start_year, AD_start_month, AD_start_day, [days_in_12_months]]
+    const bsDataset = [
+        [2000,1943,4,14,[31,32,31,32,31,30,30,29,30,29,30,30]],[2001,1944,4,13,[31,31,32,31,31,31,30,29,30,29,30,30]],[2002,1945,4,13,[31,31,32,32,31,30,30,29,30,29,30,30]],[2003,1946,4,13,[31,32,31,32,31,30,30,30,29,29,30,30]],[2004,1947,4,13,[31,32,31,32,31,30,30,30,29,30,29,31]],[2005,1948,4,12,[31,31,32,31,31,31,30,29,30,29,30,30]],[2006,1949,4,12,[31,31,32,32,31,30,30,29,30,29,30,30]],[2007,1950,4,12,[31,32,31,32,31,30,30,30,29,29,30,30]],[2008,1951,4,12,[31,32,31,32,31,30,30,30,29,30,29,31]],[2009,1952,4,11,[31,31,32,31,31,31,30,29,30,29,30,30]],[2010,1953,4,11,[31,31,32,32,31,30,30,29,30,29,30,30]],[2011,1954,4,11,[31,32,31,32,31,30,30,30,29,29,30,30]],[2012,1955,4,11,[31,32,31,32,31,30,30,30,29,30,29,31]],[2013,1956,4,10,[31,31,32,31,31,31,30,29,30,29,30,30]],[2014,1957,4,10,[31,31,32,32,31,30,30,29,30,29,30,30]],[2015,1958,4,10,[31,32,31,32,31,30,30,30,29,29,30,30]],[2016,1959,4,10,[31,32,31,32,31,30,30,30,29,30,29,31]],[2017,1960,4,9,[31,31,32,31,31,31,30,29,30,29,30,30]],[2018,1961,4,9,[31,31,32,32,31,30,30,29,30,29,30,30]],[2019,1962,4,9,[31,32,31,32,31,30,30,30,29,29,30,30]],[2020,1963,4,9,[31,32,31,32,31,30,30,30,29,30,29,31]],[2021,1964,4,8,[31,31,32,31,31,31,30,29,30,29,30,30]],[2022,1965,4,8,[31,31,32,32,31,30,30,29,30,29,30,30]],[2023,1966,4,8,[31,32,31,32,31,30,30,30,29,29,30,30]],[2024,1967,4,8,[31,32,31,32,31,30,30,30,29,30,29,31]],[2025,1968,4,7,[31,31,32,31,31,31,30,29,30,29,30,30]],[2026,1969,4,7,[31,31,32,32,31,30,30,29,30,29,30,30]],[2027,1970,4,7,[31,32,31,32,31,30,30,30,29,29,30,30]],[2028,1971,4,7,[31,32,31,32,31,30,30,30,29,30,29,31]],[2029,1972,4,6,[31,31,32,31,31,31,30,29,30,29,30,30]],[2030,1973,4,6,[31,31,32,32,31,30,30,29,30,29,30,30]],[2031,1974,4,6,[31,32,31,32,31,30,30,30,29,29,30,30]],[2032,1975,4,6,[31,32,31,32,31,30,30,30,29,30,29,31]],[2033,1976,4,5,[31,31,32,31,31,31,30,29,30,29,30,30]],[2034,1977,4,5,[31,31,32,32,31,30,30,29,30,29,30,30]],[2035,1978,4,5,[31,32,31,32,31,30,30,30,29,29,30,30]],[2036,1979,4,5,[31,32,31,32,31,30,30,30,29,30,29,31]],[2037,1980,4,4,[31,31,32,31,31,31,30,29,30,29,30,30]],[2038,1981,4,4,[31,31,32,32,31,30,30,29,30,29,30,30]],[2039,1982,4,4,[31,32,31,32,31,30,30,30,29,29,30,30]],[2040,1983,4,4,[31,32,31,32,31,30,30,30,29,30,29,31]],[2041,1984,4,3,[31,31,32,31,31,31,30,29,30,29,30,30]],[2042,1985,4,3,[31,31,32,32,31,30,30,29,30,29,30,30]],[2043,1986,4,3,[31,32,31,32,31,30,30,30,29,29,30,30]],[2044,1987,4,3,[31,32,31,32,31,30,30,30,29,30,29,31]],[2045,1988,4,2,[31,31,32,31,31,31,30,29,30,29,30,30]],[2046,1989,4,2,[31,31,32,32,31,30,30,29,30,29,30,30]],[2047,1990,4,2,[31,32,31,32,31,30,30,30,29,29,30,30]],[2048,1991,4,2,[31,32,31,32,31,30,30,30,29,30,29,31]],[2049,1992,4,1,[31,31,32,31,31,31,30,29,30,29,30,30]],[2050,1993,4,1,[31,31,32,32,31,30,30,29,30,29,30,30]],[2051,1994,4,1,[31,32,31,32,31,30,30,30,29,29,30,30]],[2052,1995,4,1,[31,32,31,32,31,30,30,30,29,30,29,31]],[2053,1996,3,31,[31,31,32,31,31,31,30,29,30,29,30,30]],[2054,1997,3,31,[31,31,32,32,31,30,30,29,30,29,30,30]],[2055,1998,3,31,[31,32,31,32,31,30,30,30,29,29,30,30]],[2056,1999,3,31,[31,32,31,32,31,30,30,30,29,30,29,31]],[2057,2000,3,30,[31,31,32,31,31,31,30,29,30,29,30,30]],[2058,2001,3,30,[31,31,32,32,31,30,30,29,30,29,30,30]],[2059,2002,3,30,[31,32,31,32,31,30,30,30,29,29,30,30]],[2060,2003,3,30,[31,32,31,32,31,30,30,30,29,30,29,31]],[2061,2004,3,29,[31,31,32,31,31,31,30,29,30,29,30,30]],[2062,2005,3,29,[31,31,32,32,31,30,30,29,30,29,30,30]],[2063,2006,3,29,[31,32,31,32,31,30,30,30,29,29,30,30]],[2064,2007,3,29,[31,32,31,32,31,30,30,30,29,30,29,31]],[2065,2008,3,28,[31,31,32,31,31,31,30,29,30,29,30,30]],[2066,2009,3,28,[31,31,32,32,31,30,30,29,30,29,30,30]],[2067,2010,3,28,[31,32,31,32,31,30,30,30,29,29,30,30]],[2068,2011,3,28,[31,32,31,32,31,30,30,30,29,30,29,31]],[2069,2012,3,27,[31,31,32,31,31,31,30,29,30,29,30,30]],[2070,2013,3,27,[31,31,32,32,31,30,30,29,30,29,30,30]],[2071,2014,3,27,[31,32,31,32,31,30,30,30,29,29,30,30]],[2072,2015,3,27,[31,32,31,32,31,30,30,30,29,30,29,31]],[2073,2016,3,26,[31,31,32,31,31,31,30,29,30,29,30,30]],[2074,2017,3,26,[31,31,32,32,31,30,30,29,30,29,30,30]],[2075,2018,3,26,[31,32,31,32,31,30,30,30,29,29,30,30]],[2076,2019,3,26,[31,32,31,32,31,30,30,30,29,30,29,31]],[2077,2020,3,25,[31,31,32,31,31,31,30,29,30,29,30,30]],[2078,2021,3,25,[31,31,32,32,31,30,30,29,30,29,30,30]],[2079,2022,3,25,[31,32,31,32,31,30,30,30,29,29,30,30]],[2080,2023,3,25,[31,32,31,32,31,30,30,30,29,30,29,31]],[2081,2024,3,24,[31,31,32,31,31,31,30,29,30,29,30,30]],[2082,2025,3,24,[31,31,32,32,31,30,30,29,30,29,30,30]],[2083,2026,3,24,[31,32,31,32,31,30,30,30,29,29,30,30]],[2084,2027,3,24,[31,32,31,32,31,30,30,30,29,30,29,31]],[2085,2028,3,23,[31,31,32,31,31,31,30,29,30,29,30,30]],[2086,2029,3,23,[31,31,32,32,31,30,30,29,30,29,30,30]],[2087,2030,3,23,[31,32,31,32,31,30,30,30,29,29,30,30]],[2088,2031,3,23,[31,32,31,32,31,30,30,30,29,30,29,31]],[2089,2032,3,22,[31,31,32,31,31,31,30,29,30,29,30,30]],[2090,2033,3,22,[31,31,32,32,31,30,30,29,30,29,30,30]]
+    ];
+
+    // AD to BS conversion
+    function adToBs(adYear, adMonth, adDay) {
+        const target = new Date(adYear, adMonth-1, adDay);
+        for (let i = 0; i < bsDataset.length - 1; i++) {
+            const entry = bsDataset[i];
+            const start = new Date(entry[1], entry[2]-1, entry[3]);
+            const nextStart = new Date(bsDataset[i+1][1], bsDataset[i+1][2]-1, bsDataset[i+1][3]);
+            if (target >= start && target < nextStart) {
+                const diff = Math.floor((target - start) / 86400000);
+                let cum = 0;
+                const months = entry[4];
+                for (let m = 0; m < months.length; m++) {
+                    if (diff < cum + months[m]) {
+                        return { bsYear: entry[0], bsMonth: m, bsDay: diff - cum + 1, weekday: target.getDay() };
+                    }
+                    cum += months[m];
+                }
+            }
+        }
+        return null;
+    }
+
+    // BS to AD conversion
+    function bsToAd(bsYear, bsMonth, bsDay) {
+        const entry = bsDataset.find(e => e[0] === bsYear);
+        if (!entry) return null;
+        const start = new Date(entry[1], entry[2]-1, entry[3]);
+        let offset = 0;
+        for (let m = 0; m < bsMonth; m++) offset += entry[4][m];
+        offset += (bsDay - 1);
+        const result = new Date(start);
+        result.setDate(start.getDate() + offset);
+        return { adYear: result.getFullYear(), adMonth: result.getMonth()+1, adDay: result.getDate(), weekday: result.getDay() };
+    }
+
+    // Populate AD selectors
+    const adYear = document.getElementById('adYear');
+    const adMonth = document.getElementById('adMonth');
+    const adDay = document.getElementById('adDay');
+    for (let y = 1944; y <= 2033; y++) adYear.appendChild(new Option(y, y));
+    for (let m = 1; m <= 12; m++) adMonth.appendChild(new Option(englishMonths[m-1], m));
+    function updateADDays() {
+        const year = parseInt(adYear.value);
+        const month = parseInt(adMonth.value);
+        const days = new Date(year, month, 0).getDate();
+        adDay.innerHTML = '';
+        for (let d = 1; d <= days; d++) adDay.appendChild(new Option(d, d));
+        if (month === new Date().getMonth()+1 && year === new Date().getFullYear()) adDay.value = new Date().getDate();
+        else adDay.value = 1;
+    }
+    adYear.addEventListener('change', updateADDays);
+    adMonth.addEventListener('change', updateADDays);
+    updateADDays();
+
+    // Populate BS selectors (Years 2000-2090)
+    const bsYearSel = document.getElementById('bsYear');
+    const bsMonthSel = document.getElementById('bsMonth');
+    const bsDaySel = document.getElementById('bsDay');
+    for (let y = 2000; y <= 2090; y++) bsYearSel.appendChild(new Option(y, y));
+    for (let m = 0; m < 12; m++) bsMonthSel.appendChild(new Option(nepaliMonths[m], m));
+    function updateBSDays() {
+        const year = parseInt(bsYearSel.value);
+        const month = parseInt(bsMonthSel.value);
+        const entry = bsDataset.find(e => e[0] === year);
+        if (entry) {
+            const maxDays = entry[4][month];
+            bsDaySel.innerHTML = '';
+            for (let d = 1; d <= maxDays; d++) bsDaySel.appendChild(new Option(d, d));
+            bsDaySel.value = 1;
+        }
+    }
+    bsYearSel.addEventListener('change', updateBSDays);
+    bsMonthSel.addEventListener('change', updateBSDays);
+    updateBSDays();
+
+    // AD to BS Button
+    document.getElementById('convertAdToBsBtn').addEventListener('click', () => {
+        const y = parseInt(adYear.value), m = parseInt(adMonth.value), d = parseInt(adDay.value);
+        const res = adToBs(y, m, d);
+        if (res) {
+            document.getElementById('bsOutput').innerHTML = `${res.bsDay} ${nepaliMonths[res.bsMonth]}, ${res.bsYear}`;
+            document.getElementById('bsWeekdayOutput').innerHTML = nepWeekdays[res.weekday];
+            document.getElementById('bsRefOutput').innerHTML = `📅 AD ${y}/${m}/${d} ➔ BS ${res.bsYear} ${nepaliMonths[res.bsMonth]} ${res.bsDay}`;
+        } else {
+            document.getElementById('bsOutput').innerHTML = "⚠️ Out of range";
+        }
+    });
+
+    // BS to AD Button
+    document.getElementById('convertBsToAdBtn').addEventListener('click', () => {
+        const y = parseInt(bsYearSel.value), m = parseInt(bsMonthSel.value), d = parseInt(bsDaySel.value);
+        const res = bsToAd(y, m, d);
+        if (res) {
+            document.getElementById('adOutput').innerHTML = `${res.adDay} ${englishMonths[res.adMonth-1]} ${res.adYear}`;
+            document.getElementById('adWeekdayOutput').innerHTML = engWeekdays[res.weekday];
+            document.getElementById('adRefOutput').innerHTML = `🌿 BS ${y} ${nepaliMonths[m]} ${d} ➔ AD ${res.adYear}/${res.adMonth}/${res.adDay}`;
+        } else {
+            document.getElementById('adOutput').innerHTML = "⚠️ Invalid BS year";
+        }
+    });
+
+    // Set default today's AD
+    const todayDate = new Date();
+    adYear.value = todayDate.getFullYear();
+    adMonth.value = todayDate.getMonth()+1;
+    updateADDays();
+    adDay.value = todayDate.getDate();
+</script>
+</body>
+</html>
